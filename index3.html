@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maqueta Cisco - Bootstrap</title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons (opcional, para iconos de herramientas y redes sociales) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+  <style>
+    /* Punto extra: efecto suave al hacer scroll */
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .scroll-reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .hero-img {
+      height: 360px;
+      object-fit: cover;
+      filter: brightness(0.55);
+    }
+    .checker-img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+    }
+    .thumb-4col {
+      height: 150px;
+      object-fit: cover;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. CABECERA: 3 columnas (Menú, Logo, Herramientas) con navbar -->
+  <header>
+    <nav class="navbar navbar-expand-md navbar-dark bg-dark py-3">
+      <div class="container">
+        <!-- Columna 1: Menú -->
+        <div class="col-4 col-md-4 d-flex align-items-center">
+          <button class="navbar-toggler me-2" type="button" data-bs-toggle="collapse" data-bs-target="#menuCisco" aria-controls="menuCisco" aria-expanded="false" aria-label="Menú">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="menuCisco">
+            <ul class="navbar-nav me-auto mb-2 mb-md-0">
+              <li class="nav-item"><a class="nav-link active" href="#">Productos</a></li>
+              <li class="nav-item"><a class="nav-link" href="#">Soluciones</a></li>
+              <li class="nav-item"><a class="nav-link" href="#">Soporte</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Columna 2: Logo -->
+        <div class="col-4 col-md-4 text-center">
+          <a class="navbar-brand fw-bold m-0" href="#">
+            <i class="bi bi-diagram-3-fill text-info me-1"></i> CISCO MOCK
+          </a>
+        </div>
+
+        <!-- Columna 3: Herramientas -->
+        <div class="col-4 col-md-4 d-flex justify-content-end align-items-center gap-3 text-white">
+          <a href="#" class="text-light text-decoration-none" title="Buscar"><i class="bi bi-search"></i></a>
+          <a href="#" class="text-light text-decoration-none" title="Cuenta"><i class="bi bi-person-circle"></i></a>
+          <a href="#" class="text-light text-decoration-none" title="Idioma"><i class="bi bi-globe"></i></a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- 2. JUMBOTRON / HERO: 1 columna con card image-overlay -->
+  <section class="container my-4">
+    <div class="row">
+      <div class="col-12">
+        <div class="card text-bg-dark border-0 overflow-hidden">
+          <img src="https://picsum.photos/1200/500?random=1" class="card-img hero-img" alt="Banner principal Cisco" loading="lazy" />
+          <div class="card-img-overlay d-flex flex-column justify-content-center p-4 p-md-5">
+            <h1 class="card-title display-6 fw-bold">El puente hacia un futuro posible</h1>
+            <p class="card-text col-md-8">Conectamos redes, seguridad y colaboración para impulsar la transformación digital.</p>
+            <div>
+              <a href="#damero" class="btn btn-info text-dark fw-semibold">Explorar soluciones</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. DAMERO (3 filas de 2 columnas -> 1 columna en pantallas pequeñas) -->
+  <section id="damero" class="container my-5">
+    <!-- Fila 1: Card izq | Imagen der -->
+    <div class="row g-4 align-items-center mb-4 scroll-reveal">
+      <div class="col-12 col-md-6">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <h2 class="h4 card-title">Redes seguras y escalables</h2>
+            <p class="card-text">Infraestructura preparada para altas demandas de tráfico, automatización y visibilidad en tiempo real.</p>
+            <a href="#" class="btn btn-outline-primary btn-sm">Saber más</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-6">
+        <img src="https://picsum.photos/700/400?random=2" class="rounded checker-img shadow-sm" alt="Esquema de red" loading="lazy" />
+      </div>
+    </div>
+
+    <!-- Fila 2: Imagen izq | Card der -->
+    <div class="row g-4 align-items-center mb-4 scroll-reveal">
+      <div class="col-12 col-md-6 order-2 order-md-1">
+        <img src="https://picsum.photos/700/400?random=3" class="rounded checker-img shadow-sm" alt="Esquema de ciberseguridad" loading="lazy" />
+      </div>
+      <div class="col-12 col-md-6 order-1 order-md-2">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <h2 class="h4 card-title">Ciberseguridad integral</h2>
+            <p class="card-text">Protección de usuarios, aplicaciones y datos desde el perímetro hasta la nube.</p>
+            <a href="#" class="btn btn-outline-primary btn-sm">Ver arquitectura</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fila 3: Card izq | Imagen der -->
+    <div class="row g-4 align-items-center mb-4 scroll-reveal">
+      <div class="col-12 col-md-6">
+        <div class="card h-100 shadow-sm">
+          <div class="card-body">
+            <h2 class="h4 card-title">Colaboración híbrida</h2>
+            <p class="card-text">Herramientas de comunicación y espacios inteligentes para equipos distribuidos.</p>
+            <a href="#" class="btn btn-outline-primary btn-sm">Descubrir más</a>
+          </div>
+        </div>
+      </div>
+      <div class="col-12 col-md-6">
+        <img src="https://picsum.photos/700/400?random=4" class="rounded checker-img shadow-sm" alt="Esquema de colaboración" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. FILA DE ANCHO COMPLETO A CUALQUIER RESOLUCIÓN -->
+  <section class="container-fluid bg-light border-top border-bottom py-4 my-5 scroll-reveal">
+    <div class="row">
+      <div class="col-12 text-center">
+        <p class="mb-0 fw-medium">Aviso informativo / Banner de ancho completo — Tecnología empresarial de nueva generación.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PENÚLTIMA FILA: 4 columnas -> 1 columna en móvil, con COLLAPSE al hacer clic -->
+  <section class="container my-5 scroll-reveal">
+    <h2 class="h5 mb-3">Recursos destacados (haz clic en una imagen)</h2>
+    <div class="row g-3">
+      <!-- Item 1 -->
+      <div class="col-12 col-sm-6 col-md-3">
+        <img src="https://picsum.photos/400/250?random=5" class="w-100 rounded thumb-4col" alt="Recurso 1" loading="lazy"
+             data-bs-toggle="collapse" data-bs-target="#info1" aria-expanded="false" aria-controls="info1" />
+        <div class="collapse mt-2" id="info1">
+          <div class="card card-body small">Detalle del recurso 1: routers y switches de alto rendimiento.</div>
+        </div>
+      </div>
+
+      <!-- Item 2 -->
+      <div class="col-12 col-sm-6 col-md-3">
+        <img src="https://picsum.photos/400/250?random=6" class="w-100 rounded thumb-4col" alt="Recurso 2" loading="lazy"
+             data-bs-toggle="collapse" data-bs-target="#info2" aria-expanded="false" aria-controls="info2" />
+        <div class="collapse mt-2" id="info2">
+          <div class="card card-body small">Detalle del recurso 2: soluciones cloud y observabilidad.</div>
+        </div>
+      </div>
+
+      <!-- Item 3 -->
+      <div class="col-12 col-sm-6 col-md-3">
+        <img src="https://picsum.photos/400/250?random=7" class="w-100 rounded thumb-4col" alt="Recurso 3" loading="lazy"
+             data-bs-toggle="collapse" data-bs-target="#info3" aria-expanded="false" aria-controls="info3" />
+        <div class="collapse mt-2" id="info3">
+          <div class="card card-body small">Detalle del recurso 3: automatización y centros de datos.</div>
+        </div>
+      </div>
+
+      <!-- Item 4 -->
+      <div class="col-12 col-sm-6 col-md-3">
+        <img src="https://picsum.photos/400/250?random=8" class="w-100 rounded thumb-4col" alt="Recurso 4" loading="lazy"
+             data-bs-toggle="collapse" data-bs-target="#info4" aria-expanded="false" aria-controls="info4" />
+        <div class="collapse mt-2" id="info4">
+          <div class="card card-body small">Detalle del recurso 4: certificaciones y formación técnica.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. ÚLTIMA FILA: Redes sociales (iconos en escritorio, ACORDEÓN en pantalla pequeña) -->
+  <footer class="bg-dark text-white py-4 mt-5">
+    <div class="container">
+      <!-- Vista en pantallas medianas/grandes (d-none d-md-flex) -->
+      <div class="row d-none d-md-flex align-items-center">
+        <div class="col-md-6">
+          <small class="text-secondary">&copy; 2026 Maqueta académica Bootstrap</small>
+        </div>
+        <div class="col-md-6 d-flex justify-content-end gap-4 fs-4">
+          <a href="#" class="text-white" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+          <a href="#" class="text-white" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          <a href="#" class="text-white" aria-label="X / Twitter"><i class="bi bi-twitter-x"></i></a>
+          <a href="#" class="text-white" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+        </div>
+      </div>
+
+      <!-- Vista en pantalla pequeña (d-md-none): Accordion -->
+      <div class="accordion d-md-none" id="accordionRedes">
+        <div class="accordion-item bg-dark text-white border-secondary">
+          <h2 class="accordion-header">
+            <button class="accordion-button collapsed bg-dark text-white" type="button" data-bs-toggle="collapse" data-bs-target="#collapseRedes" aria-expanded="false" aria-controls="collapseRedes">
+              Redes sociales
+            </button>
+          </h2>
+          <div id="collapseRedes" class="accordion-collapse collapse" data-bs-parent="#accordionRedes">
+            <div class="accordion-body d-flex justify-content-around fs-3">
+              <a href="#" class="text-white" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+              <a href="#" class="text-white" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+              <a href="#" class="text-white" aria-label="X / Twitter"><i class="bi bi-twitter-x"></i></a>
+              <a href="#" class="text-white" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Script ligero para aparición al hacer scroll (alternativa sin dependencias a scrollfade.js) -->
+  <script>
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    document.querySelectorAll('.scroll-reveal').forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
